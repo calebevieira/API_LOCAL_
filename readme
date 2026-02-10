@@ -1,0 +1,98 @@
+API Clientes – Local
+
+🎯 Objetivo
+
+Essa API permite gerenciar clientes (criar, consultar, atualizar e excluir) em um ambiente local de desenvolvimento.
+
+Ela foi criada para aprender na prática como funcionam APIs REST.
+
+🌐 Base URL
+http://localhost:3000
+
+📡 Endpoints disponíveis
+1) Status da API
+
+GET /
+Descrição: Verifica se a API está online.
+
+Exemplo de resposta:
+
+{
+  "ok": true,
+  "message": "API online"
+}
+
+2) Listar clientes
+
+GET /clientes
+Descrição: Retorna todos os clientes cadastrados.
+
+Resposta quando vazio:
+
+[]
+
+3) Adicionar cliente
+
+POST /clientes
+
+Corpo da requisição (JSON):
+
+{
+  "nome": "Calebe",
+  "cidade": "Belo Horizonte"
+}
+
+
+Resposta:
+
+{
+  "id": 1,
+  "nome": "Calebe",
+  "cidade": "Belo Horizonte"
+}
+
+4) Buscar cliente por ID
+
+GET /clientes/{id}
+Exemplo:
+
+GET /clientes/1
+
+
+Resposta:
+
+{
+  "id": 1,
+  "nome": "Calebe",
+  "cidade": "Belo Horizonte"
+}
+
+5) Atualizar cliente
+
+PUT /clientes/{id}
+
+Corpo:
+
+{
+  "nome": "Calebe Vieira",
+  "cidade": "Contagem"
+}
+
+
+Resposta:
+
+{
+  "id": 1,
+  "nome": "Calebe Vieira",
+  "cidade": "Contagem"
+}
+
+6) Deletar cliente
+
+DELETE /clientes/{id}
+
+Resposta:
+
+{
+  "mensagem": "Cliente removido"
+}
